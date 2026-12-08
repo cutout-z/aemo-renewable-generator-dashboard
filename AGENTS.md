@@ -185,7 +185,7 @@ publish or health failure, `docs/data-pipeline-safety.md`.
    A missing value stays `N/A` with its stated reason; a REZ is `N` only when a source says so (README).
 5. **Data contracts change only with the owner's yes** (next section), in the same commit as the page,
    the validator and the tests that read them.
-6. **Keep the tests green.** Baseline below; a new failure is a regression until you say otherwise.
+6. **Keep the tests green.** Baseline in `docs/verify.md`; a new failure is a regression until you say otherwise.
 
 ## Facts
 
