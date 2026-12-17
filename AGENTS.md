@@ -6,7 +6,7 @@ builds it. The family conventions and shared AEMO facts below are generated from
 repo; where this file's repo-specific rules are stricter, they win.
 
 <!-- BEGIN agent-contracts:family -->
-<!-- source: family/AGENTS.family.md sha256:987e068d9f94 — edit in cutout-z/agent-contracts, not here -->
+<!-- source: family/AGENTS.family.md sha256:5e372e1b345a — edit in cutout-z/agent-contracts, not here -->
 ## Family conventions (every repo, every agent)
 
 *Generated from `agent-contracts/family/AGENTS.family.md`; edit it there, never here (a drift check
@@ -35,6 +35,10 @@ agents through their user-level instructions where a harness supports it.
   app may be swapped.
 - **Name the tier, not the model.** Briefs, skills and procedures say a tier and an effort (0 mechanical,
   1 routine, 2 standard, 3 hard or review, 4 vision); `agent-contracts/tiers.yaml` maps tiers to models.
+- **A job, script or scheduled task that uses a model asks for a tier through the shared route**
+  (mac-ops `llm_backend` or `agent_runner`; off the Mac, the generated `models.json` loader), never a model
+  id or provider SDK of its own, **and its registry entry (mac-ops `config/provider-consumers.json`) is live
+  on mac-ops `main` before it lands** (a mac-ops change carries its own entry). Model ids live only in `agent-contracts/tiers.yaml`.
 - **A fact other agents need goes where they load it**: this repo's `AGENTS.md` Facts, with source and
   date; one that applies across repos is proposed for the shared facts block in your handback.
 
